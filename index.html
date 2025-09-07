@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iglesia Nazareno</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #1d1d1f;
+            line-height: 1.6;
+            padding-top: 100px;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 1000;
+            padding: 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .nav-items {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-item {
+            color: #1d1d1f;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 17px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item:hover {
+            background: rgba(CC5500, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #CC5500, #FF6B35);
+            color: white;
+            box-shadow: 0 4px 20px rgba(204, 85, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            padding: 32px;
+            margin: 32px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #CC5500, #FF6B35, #FF8E53);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #CC5500, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 40px;
+            font-size: 3.5em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            color: #1d1d1f;
+            margin-bottom: 24px;
+            font-size: 2.2em;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: -0.01em;
+        }
+
+        .video-container {
+            text-align: center;
+            margin: 32px 0;
+            position: relative;
+        }
+
+        .video-container iframe {
+            max-width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .video-container iframe:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 32px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: #1d1d1f;
+            text-decoration: none;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            min-width: 300px;
+            justify-content: center;
+            font-weight: 500;
+            font-size: 17px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+
+        .social-link:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 32px rgba(204, 85, 0, 0.2);
+            background: linear-gradient(135deg, #CC5500, #FF6B35);
+            color: white;
+        }
+
+        .social-icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover .social-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .section {
+            display: none;
+            animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Contact Info Styles */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(8px);
+            background: rgba(204, 85, 0, 0.1);
+            border-color: rgba(204, 85, 0, 0.3);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #CC5500, #FF6B35);
+            border-radius: 12px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .contact-details {
+            flex: 1;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .contact-details strong {
+            color: #1d1d1f;
+            font-weight: 600;
+        }
+
+        .contact-details a {
+            color: #CC5500;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            color: #FF6B35;
+        }
+
+        /* Schedule Styles */
+        .schedule {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .schedule-item.active-day {
+            background: linear-gradient(135deg, rgba(204, 85, 0, 0.1), rgba(255, 107, 53, 0.05));
+            border-color: rgba(204, 85, 0, 0.2);
+        }
+
+        .schedule-item.closed-day {
+            background: rgba(128, 128, 128, 0.1);
+            color: #666;
+        }
+
+        .schedule-item:hover {
+            transform: scale(1.02);
+        }
+
+        .day {
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+
+        .time {
+            font-weight: 500;
+            color: #CC5500;
+        }
+
+        .closed-day .time {
+            color: #999;
+        }
+
+        /* Map Container */
+        .map-container {
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-container iframe {
+            max-width: 100%;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .map-container:hover iframe {
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 768px) {
+            .contact-info {
+                gap: 16px;
+            }
+
+            .contact-item {
+                padding: 16px;
+                gap: 12px;
+            }
+
+            .contact-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .contact-details {
+                font-size: 15px;
+            }
+
+            .schedule-item {
+                padding: 14px 16px;
+            }
+
+            .map-container iframe {
+                width: 100%;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .map-container iframe {
+                height: 250px;
+            }
+
+            .schedule-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 4px;
+            }
+        }
+
+        /* Glassmorphism effect for mobile menu */
+        @media (max-width: 768px) {
+            .nav-items {
+                gap: 20px;
+            }
+            
+            .nav-item {
+                font-size: 15px;
+                padding: 6px 12px;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            .card {
+                padding: 24px;
+                margin: 24px 0;
+                border-radius: 20px;
+            }
+
+            .video-container iframe {
+                width: 100%;
+                height: 250px;
+            }
+
+            .social-link {
+                min-width: 280px;
+                padding: 16px 24px;
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding-top: 80px;
+            }
+
+            .nav-container {
+                padding: 12px 16px;
+            }
+
+            .nav-items {
+                gap: 15px;
+            }
+
+            .nav-item {
+                font-size: 14px;
+                padding: 6px 10px;
+            }
+
+            .video-container iframe {
+                height: 200px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .bible-verse {
+                font-size: 2em;
+            }
+
+            .social-link {
+                min-width: 250px;
+                padding: 14px 20px;
+                font-size: 15px;
+            }
+        }
+
+        /* Floating particles animation */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(45deg, #CC5500, #FF6B35);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.3;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #CC5500, #FF6B35);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #FF6B35, #FF8E53);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 6s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 8s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 10s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 12s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 14s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 16s;"></div>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="nav-items">
+                <a href="#" class="nav-item active" onclick="showSection('inicio', this)">Inicio</a>
+                <a href="#" class="nav-item" onclick="showSection('informacion', this)">Información</a>
+                <a href="#" class="nav-item" onclick="showSection('redes', this)">Redes Sociales</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Sección Inicio -->
+        <div id="inicio" class="section active">
+            <h1>Iglesia Nazareno</h1>
+            <p class="bible-verse">Porque no envió Dios a su Hijo al mundo para condenar al mundo, sino para que el mundo sea salvo por él.</p>
+            
+            <div class="card">
+                <h2>Página Principal</h2>
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/mim2FQHH1qM?si=pMsv1PwEb46HlGRf" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Información -->
+        <div id="informacion" class="section">
+            <h1>Información</h1>
+            
+            <div class="card">
+                <h2>Acerca de Nuestra Iglesia</h2>
+                <div class="info-content">
+                    <p>Bienvenidos a la Iglesia Nazareno, un lugar donde la fe, la esperanza y el amor se encuentran para formar una comunidad unida en Cristo.</p>
+                    
+                    <p>Nuestra misión es servir a Dios y a nuestra comunidad, brindando un espacio de adoración, crecimiento espiritual y fellowship cristiano. Creemos en el poder transformador del evangelio y en la importancia de vivir una vida santificada.</p>
+                    
+                    <p>Te invitamos a ser parte de nuestra familia espiritual, donde encontrarás apoyo, amor fraternal y oportunidades para crecer en tu relación con Jesucristo.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Contacto</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <strong>Teléfono:</strong><br>
+                            <a href="tel:+17877503350">(787) 750-3350</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <strong>Email:</strong><br>
+                            <a href="mailto:nazadebarrazas@gmail.com">nazadebarrazas@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Horarios de Servicio</h2>
+                <div class="schedule">
+                    <div class="schedule-item active-day">
+                        <span class="day">Domingo</span>
+                        <span class="time">9:00 AM - 10:00 PM</span>
+                    </div>
+                    <div class="schedule-item closed-day">
+                        <span class="day">Lunes</span>
+                        <span class="time">Cerrado</span>
+                    </div>
+                    <div class="schedule-item active-day">
+                        <span class="day">Martes</span>
+                        <span class="time">9:00 AM - 10:00 PM</span>
+                    </div>
+                    <div class="schedule-item active-day">
+                        <span class="day">Miércoles</span>
+                        <span class="time">9:00 AM - 10:00 PM</span>
+                    </div>
+                    <div class="schedule-item closed-day">
+                        <span class="day">Jueves</span>
+                        <span class="time">Cerrado</span>
+                    </div>
+                    <div class="schedule-item active-day">
+                        <span class="day">Viernes</span>
+                        <span class="time">9:00 AM - 10:00 PM</span>
+                    </div>
+                    <div class="schedule-item closed-day">
+                        <span class="day">Sábado</span>
+                        <span class="time">Cerrado</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Nuestra Ubicación</h2>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d525.2872759870957!2d-65.94175502100093!3d18.31989051960717!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c035e0dcf64ff49%3A0x946ff6d97afa982c!2s8395%2BX8J%2C%20Carolina%2000987!5e1!3m2!1ses!2spr!4v1757258660021!5m2!1ses!2spr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Redes Sociales -->
+        <div id="redes" class="section">
+            <h1>Redes Sociales</h1>
+            
+            <div class="card">
+                <h2>Síguenos en Nuestras Redes</h2>
+                <div class="social-links">
+                    <a href="https://www.youtube.com/@iglesianazareno1644" target="_blank" class="social-link">
+                        <svg class="social-icon" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                        YouTube
+                    </a>
+                    
+                    <a href="https://www.facebook.com/search/top?q=iglesia%20del%20nazareno%20barrazas" target="_blank" class="social-link">
+                        <svg class="social-icon" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        Facebook - Iglesia del Nazareno Barrazas
+                    </a>
+                    
+                    <a href="https://x.com/IglesiaNazaren2" target="_blank" class="social-link">
+                        <svg class="social-icon" viewBox="0 0 24 24">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                        X (Twitter)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId, clickedItem) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Actualizar navegación activa
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            clickedItem.classList.add('active');
+            
+            // Scroll al top suavemente
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Hacer el iframe responsivo
+        function makeVideoResponsive() {
+            const iframe = document.querySelector('iframe');
+            if (iframe && window.innerWidth <= 600) {
+                iframe.style.width = '100%';
+                iframe.style.height = '200px';
+            } else if (iframe && window.innerWidth <= 768) {
+                iframe.style.width = '100%';
+                iframe.style.height = '250px';
+            }
+        }
+
+        // Efecto parallax suave en scroll
+        let ticking = false;
+        function updateParallax() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelectorAll('.card');
+            const speed = 0.5;
+
+            parallax.forEach((element, index) => {
+                const yPos = -(scrolled * speed * (index * 0.1 + 0.1));
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+            ticking = false;
+        }
+
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', requestTick);
+        window.addEventListener('resize', makeVideoResponsive);
+        makeVideoResponsive();
+
+        // Crear más partículas dinámicamente
+        function createParticles() {
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                document.body.appendChild(particle);
+            }
+        }
+
+        // Inicializar partículas al cargar
+        window.addEventListener('load', createParticles);
+    </script>
+</body>
+</html>
